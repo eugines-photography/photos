@@ -79,6 +79,33 @@ test('initial #albums links scroll after the client mounts the target', () => {
   dispose();
 });
 
+test('direct viewer query links scroll after mounting, and disabled viewers fall back to albums', () => {
+  assert.equal(
+    galleryScrollTarget(new URL('https://example.com/?viewer=panoramas')),
+    'viewer-panoramas',
+  );
+  const app = fixture('?viewer=panoramas#viewer-panoramas');
+  app.mount();
+  const dispose = restoreGalleryScroll(app.browser, app.document);
+  app.flush();
+  assert.deepEqual(
+    app.scrolls.map((scroll) => scroll.id),
+    ['viewer-panoramas'],
+  );
+  app.document.getElementById = (id) =>
+    id === 'albums'
+      ? {
+          scrollIntoView(options) {
+            app.scrolls.push({ id, options });
+          },
+        }
+      : null;
+  app.navigate('?viewer=disabled#viewer-disabled', 'popstate');
+  app.flush();
+  assert.equal(app.scrolls.at(-1).id, 'albums');
+  dispose();
+});
+
 test('album return links restore the clicked cover after the grid mounts', () => {
   const app = fixture('#album-later-album');
   const dispose = restoreGalleryScroll(app.browser, app.document);

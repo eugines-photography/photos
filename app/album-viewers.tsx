@@ -2,12 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Album } from './albums';
 import type { Photo } from './gallery';
+import imageAssets from '../content/generated/images.json';
+import type { ImageAsset } from './image-sources';
 import OptimizedImage from './optimized-image';
 import PanoramaCover from './panorama-cover';
 import AlbumPhotoStrip from './album-photo-strip';
 import { albumSlideIndex, albumViewerPhotos, attachAlbumDrag } from './album-viewer';
 import { viewerHref, viewerLocation } from './viewer-links';
 import { trackAnalyticsEvent } from './analytics';
+
+const imageDimensions = imageAssets as Record<string, ImageAsset>;
 
 function AlbumViewer({
   album,
@@ -180,7 +184,12 @@ function AlbumViewer({
       >
         {items.map((photo, position) => (
           <div
-            className="album-viewer-slide"
+            className={
+              'album-viewer-slide' +
+              (imageDimensions[photo.src]?.height > imageDimensions[photo.src]?.width
+                ? ' is-portrait'
+                : '')
+            }
             key={photo.id}
             role="group"
             aria-roledescription="slide"
@@ -194,7 +203,7 @@ function AlbumViewer({
                   src={photo.src}
                   alt={photo.title || `${album.title} photograph ${position + 1}`}
                   fullScreen
-                  previewOnly
+                  previewOnly={position !== index || !inView}
                   panStart={photo.panStart}
                   autoPan={position === index}
                 />
