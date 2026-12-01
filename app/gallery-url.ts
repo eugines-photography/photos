@@ -11,7 +11,8 @@ export type GalleryUrlState = {
 export type GalleryUrlChange =
   Partial<GalleryUrlState> | ((state: GalleryUrlState) => Partial<GalleryUrlState>);
 export type HistoryMode = 'push' | 'replace';
-export type GallerySection = 'albums' | 'gallery' | `album-${string}` | `viewer-${string}`;
+export type GallerySection =
+  'home' | 'albums' | 'footer' | 'gallery' | `album-${string}` | `viewer-${string}`;
 
 export function defaultGalleryState(): GalleryUrlState {
   return { tags: [], photoId: null, query: '', showSamples: true, albumId: null };
@@ -77,7 +78,8 @@ export function writeGalleryUrl(
     normalized.albumId || normalized.photoId || normalized.tags.length || normalized.query;
   const leavingViewer = section
     ? !section.startsWith('viewer-')
-    : next.hash === '#gallery' || next.hash === '#albums' || next.hash.startsWith('#album-');
+    : ['#home', '#footer', '#gallery', '#albums'].includes(next.hash) ||
+      next.hash.startsWith('#album-');
   if (
     !galleryOpen &&
     !leavingViewer &&
@@ -86,6 +88,28 @@ export function writeGalleryUrl(
     next.searchParams.set('viewer', viewer!);
   } else {
     next.searchParams.delete('viewer');
+  }
+  const viewerAlbum = albums.find((album) => album.id === next.searchParams.get('viewer'));
+  const slide = next.searchParams.get('slide');
+  if (
+    !viewerAlbum ||
+    url.searchParams.get('viewer') !== viewerAlbum.id ||
+    !photosForAlbum(photos, viewerAlbum).some((photo) => photo.id === slide)
+  )
+    next.searchParams.delete('slide');
+  if (
+    galleryOpen ||
+    next.hash === '#gallery' ||
+    next.searchParams.has('viewer') ||
+    next.hash === '#home'
+  ) {
+    next.searchParams.delete('section');
+  } else if (next.hash === '#albums' || next.hash.startsWith('#album-')) {
+    next.searchParams.set('section', 'albums');
+  } else if (next.hash === '#footer') {
+    next.searchParams.set('section', 'footer');
+  } else if (!['albums', 'footer'].includes(next.searchParams.get('section') ?? '')) {
+    next.searchParams.delete('section');
   }
   return next;
 }

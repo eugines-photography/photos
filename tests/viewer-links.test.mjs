@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { viewerHref, viewerLocation } from '../app/viewer-links.ts';
-import { defaultGalleryState, writeGalleryUrl } from '../app/gallery-url.ts';
+import { viewerHref, viewerLocation, viewerPhotoIndex } from '../app/viewer-links.ts';
+import { defaultGalleryState, writeGalleryUrl, readGalleryUrl } from '../app/gallery-url.ts';
 import { labelGalleryPageview } from '../app/analytics.ts';
 
 const albums = [
@@ -64,4 +64,62 @@ test('viewer visits and viewer photo events have distinct analytics paths', () =
     data: { viewer_id: 'heritage', photo_id: 'one' },
   };
   assert.equal(labelGalleryPageview('event', event, '/photos/'), event);
+});
+
+test('selected slideshow photos have shareable URLs and restore without opening the modal', () => {
+  const photos = [
+    { id: 'one', tags: [] },
+    { id: 'two', tags: [] },
+  ];
+  const albums = [{ id: 'urban', photoIds: ['one', 'two'] }];
+  const initial = new URL('https://example.com/photos/?utm_source=friend#home');
+  const selected = viewerLocation(initial, 'urban', 'two');
+  assert.equal(selected.searchParams.get('slide'), 'two');
+  assert.equal(selected.searchParams.get('utm_source'), 'friend');
+  assert.equal(viewerPhotoIndex(selected, 'urban', photos), 1);
+  assert.equal(viewerPhotoIndex(selected, 'panoramas', photos), null);
+  assert.equal(readGalleryUrl(selected, photos, albums).photoId, null);
+  assert.equal(
+    writeGalleryUrl(selected, defaultGalleryState(), photos, albums).href,
+    selected.href,
+  );
+  assert.equal(viewerLocation(selected, 'urban').href, selected.href);
+  assert.equal(viewerLocation(selected, 'panoramas').searchParams.has('slide'), false);
+  assert.equal(
+    viewerHref('/photos/', 'urban', 'two'),
+    '/photos/?viewer=urban&slide=two#viewer-urban',
+  );
+  const previous = viewerLocation(selected, 'urban', 'one');
+  assert.equal(viewerPhotoIndex(previous, 'urban', photos), 0);
+  assert.equal(viewerPhotoIndex(selected, 'urban', photos), 1);
+  const invalid = viewerLocation(selected, 'urban', 'unknown');
+  assert.equal(viewerPhotoIndex(invalid, 'urban', photos), 0);
+  assert.equal(
+    writeGalleryUrl(invalid, defaultGalleryState(), photos, albums).searchParams.has('slide'),
+    false,
+  );
+  for (const section of ['home', 'albums', 'footer', 'gallery', 'viewer-panorama']) {
+    assert.equal(
+      writeGalleryUrl(selected, defaultGalleryState(), photos, albums, section).searchParams.has(
+        'slide',
+      ),
+      false,
+    );
+  }
+});
+
+test('slideshow photo pageviews use the selected photo in analytics', () => {
+  assert.deepEqual(
+    labelGalleryPageview(
+      'event',
+      {
+        url: '/photos/?viewer=urban&slide=two&utm_source=friend#viewer-urban',
+      },
+      '/photos/',
+    ),
+    {
+      url: '/photos/viewer/urban/photo/two/?utm_source=friend',
+      title: 'Photo two · Slideshow urban',
+    },
+  );
 });

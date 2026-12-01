@@ -28,6 +28,7 @@ import AlbumNavigation from './album-navigation';
 import PhotoCollection from './photo-collection';
 import AlbumViewers from './album-viewers';
 import AlbumPhotoStrip from './album-photo-strip';
+import { trackHomepageScroll } from './homepage-scroll';
 import { restoreGalleryScroll, restorePhotoPosition } from './gallery-scroll';
 import { createViewTransitionRunner } from './view-transitions';
 import type { GallerySection, GalleryUrlChange } from './gallery-url';
@@ -161,6 +162,9 @@ export default function Gallery() {
   }
 
   useEffect(() => restoreGalleryScroll(window, document), [albumId, showGallery]);
+  useEffect(() => {
+    if (!showGallery) return trackHomepageScroll(window, document);
+  }, [showGallery]);
   useEffect(
     () => () => {
       transitions.current?.dispose();
@@ -348,7 +352,12 @@ export default function Gallery() {
   return (
     <>
       {!showGallery && (homePhoto || (featured.portrait && featured.landscape)) && (
-        <section className="home-hero" aria-labelledby="welcome-title">
+        <section
+          id="home"
+          data-home-section="home"
+          className="home-hero"
+          aria-labelledby="welcome-title"
+        >
           <div className="hero-photo">
             {homePhoto ? (
               <PanoramaCover

@@ -255,7 +255,7 @@ test('returning to albums clears album state and targets its cover in a single h
   history.update(defaultGalleryState(), 'push', 'album-coastal-walks');
   const returned = new URL(browser.location.href);
   assert.equal(returned.pathname, '/gallery/');
-  assert.equal(returned.search, '');
+  assert.equal(returned.search, '?section=albums');
   assert.equal(returned.hash, '#album-coastal-walks');
   assert.deepEqual(state, defaultGalleryState());
   assert.equal(browser.length, 2);

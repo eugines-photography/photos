@@ -16,7 +16,8 @@
     "src": "photos/home01.jpg",
     "tags": [
       "landscape",
-      "mountains"
+      "mountains",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -27,7 +28,8 @@
     "src": "photos/home02.jpg",
     "tags": [
       "landscape",
-      "stars"
+      "stars",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -49,7 +51,8 @@
     "src": "photos/DSC_0471.jpg",
     "tags": [
       "landscape",
-      "mountains"
+      "mountains",
+      "oregon"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -60,7 +63,8 @@
     "src": "photos/DSC_0520.jpg",
     "tags": [
       "landscape",
-      "rainier"
+      "rainier",
+      "washington"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -82,7 +86,8 @@
     "src": "photos/DSC_0574.jpg",
     "tags": [
       "landscape",
-      "waterfall"
+      "waterfall",
+      "oregon"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -93,7 +98,8 @@
     "src": "photos/DSC_2099.jpg",
     "tags": [
       "landscape",
-      "waterfall"
+      "waterfall",
+      "washington"
     ],
     "date": "2021-09-25",
     "sample": false
@@ -103,7 +109,8 @@
     "title": "",
     "src": "photos/DSC_2247.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -114,7 +121,8 @@
     "src": "photos/DSC_2373.jpg",
     "tags": [
       "landscape",
-      "stars"
+      "stars",
+      "utah"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -124,7 +132,8 @@
     "title": "",
     "src": "photos/DSC_2399.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -134,7 +143,8 @@
     "title": "",
     "src": "photos/DSC_6529_6531.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "washington"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -188,7 +198,8 @@
     "src": "photos/DSC_7852-Edit.jpg",
     "tags": [
       "landscape",
-      "golden hour"
+      "golden hour",
+      "utah"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -198,7 +209,8 @@
     "title": "",
     "src": "photos/DSC_9400_9401.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -208,7 +220,8 @@
     "title": "",
     "src": "photos/DSC_9616.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "washington"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -219,7 +232,8 @@
     "src": "photos/DSC_9632.jpg",
     "tags": [
       "landscape",
-      "mountains"
+      "mountains",
+      "washington"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -230,7 +244,8 @@
     "src": "photos/DSC_9642.jpg",
     "tags": [
       "landscape",
-      "mountains"
+      "mountains",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -241,7 +256,8 @@
     "src": "photos/DSC_9844_9846.jpg",
     "tags": [
       "landscape",
-      "golden hour"
+      "golden hour",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -262,7 +278,8 @@
     "src": "photos/Untitled_HDR-5.jpg",
     "tags": [
       "landscape",
-      "canyon"
+      "canyon",
+      "utah"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -286,7 +303,8 @@
     "tags": [
       "landscape",
       "rainbow",
-      "mountains"
+      "mountains",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -296,7 +314,8 @@
     "title": "",
     "src": "photos/DSC_9270.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -306,7 +325,8 @@
     "title": "",
     "src": "photos/DSC_9264.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "colorado"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -407,7 +427,8 @@
     "title": "",
     "src": "photos/DSC_4730_4732.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "washington"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -417,7 +438,8 @@
     "title": "",
     "src": "photos/DSC_5139_5141.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "washington"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -427,7 +449,8 @@
     "title": "",
     "src": "photos/DSC_5177.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "washington"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -438,7 +461,8 @@
     "src": "photos/DSC_5241.jpg",
     "tags": [
       "landscape",
-      "stars"
+      "stars",
+      "washington"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -1108,9 +1132,9 @@
     "sample": false
   },
   {
-    "id": "dsc-4592",
+    "id": "dsc-9594",
     "title": "",
-    "src": "photos/DSC_4592.jpg",
+    "src": "photos/DSC_9594.jpg",
     "tags": [
       "portraits"
     ],
@@ -1203,7 +1227,8 @@
     "title": "",
     "src": "photos/DSC_9615_9621.jpg",
     "tags": [
-      "panoramas"
+      "panoramas",
+      "colorado"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1213,7 +1238,8 @@
     "title": "",
     "src": "photos/DSC_6514_Panorama.jpg",
     "tags": [
-      "panoramas"
+      "panoramas",
+      "utah"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1224,7 +1250,8 @@
     "src": "photos/DSCF1086.jpg",
     "tags": [
       "panoramas",
-      "rainier"
+      "rainier",
+      "washington"
     ],
     "panStart": 0.38,
     "date": "2026-11-08",
@@ -1235,7 +1262,8 @@
     "title": "",
     "src": "photos/DSC_1853_1860.jpg",
     "tags": [
-      "panoramas"
+      "panoramas",
+      "washington"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1245,7 +1273,8 @@
     "title": "",
     "src": "photos/DSC_0061_Pano.jpg",
     "tags": [
-      "panoramas"
+      "panoramas",
+      "washington"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1255,7 +1284,8 @@
     "title": "",
     "src": "photos/DSC_9544_Pano.jpg",
     "tags": [
-      "panoramas"
+      "panoramas",
+      "washington"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1265,7 +1295,8 @@
     "title": "",
     "src": "photos/DSC_7436_7455.jpg",
     "tags": [
-      "panoramas"
+      "panoramas",
+      "utah"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1275,7 +1306,8 @@
     "title": "",
     "src": "photos/DSC_7074_Panorama.jpg",
     "tags": [
-      "panoramas"
+      "panoramas",
+      "colorado"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1305,7 +1337,8 @@
     "title": "",
     "src": "photos/DSC_7011-Pano.jpg",
     "tags": [
-      "panoramas"
+      "panoramas",
+      "washington"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1327,7 +1360,8 @@
     "title": "",
     "src": "photos/DSC_4677_4683.jpg",
     "tags": [
-      "panoramas"
+      "panoramas",
+      "washington"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1338,7 +1372,8 @@
     "src": "photos/DSC_8519_8533.jpg",
     "tags": [
       "panoramas",
-      "mountains"
+      "mountains",
+      "washington"
     ],
     "date": "2026-11-08",
     "sample": false,
@@ -1452,7 +1487,8 @@
     "src": "photos/DSC_3527_3536.jpg",
     "tags": [
       "mountains",
-      "panoramas"
+      "panoramas",
+      "washington"
     ],
     "date": "2026-11-08",
     "sample": false,
@@ -1723,7 +1759,8 @@
     "src": "photos/DSC_0163_0175.jpg",
     "tags": [
       "panoramas",
-      "mountains"
+      "mountains",
+      "laos"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -2017,7 +2054,8 @@
     "src": "photos/DSC_3171.jpg",
     "tags": [
       "waterfall",
-      "landscape"
+      "landscape",
+      "oregon"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -2030,6 +2068,26 @@
       "waterfall",
       "landscape",
       "iceland"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-3314",
+    "title": "",
+    "src": "photos/DSC_3314.jpg",
+    "tags": [
+      "portraits"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-8252",
+    "title": "",
+    "src": "photos/DSC_8252.jpg",
+    "tags": [
+      "portraits"
     ],
     "date": "2026-11-08",
     "sample": false

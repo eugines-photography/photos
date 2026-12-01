@@ -66,8 +66,18 @@ export function labelGalleryPageview(
   const prefix = base.replace(/\/$/, '') + '/';
   if (url.pathname !== prefix && url.pathname !== prefix + 'index.html') return payload;
   const album = url.searchParams.get('album');
-  const photo = url.searchParams.get('photo');
   const viewer = url.searchParams.get('viewer');
+  const photo =
+    url.searchParams.get('photo') ?? (viewer && !album ? url.searchParams.get('slide') : null);
+  const section = url.searchParams.get('section');
+  if (!album && !photo && !viewer && (section === 'albums' || section === 'footer')) {
+    url.searchParams.delete('section');
+    return {
+      ...payload,
+      url: prefix + 'section/' + section + '/' + url.search,
+      title: section === 'albums' ? 'Explore albums' : 'Homepage footer',
+    };
+  }
   if (!album && !photo && !viewer) return payload;
   let path = prefix;
   if (viewer && !album) path += 'viewer/' + encodeURIComponent(viewer) + '/';
@@ -77,7 +87,9 @@ export function labelGalleryPageview(
   const title = photo ? `Photo ${photo}${context ? ' · ' + context : ''}` : context;
   url.searchParams.delete('album');
   url.searchParams.delete('photo');
+  url.searchParams.delete('slide');
   url.searchParams.delete('viewer');
+  url.searchParams.delete('section');
   return { ...payload, url: path + url.search, title };
 }
 

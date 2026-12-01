@@ -1,6 +1,8 @@
 import type { GallerySection } from './gallery-url.ts';
 
 export function galleryScrollTarget(url: URL): GallerySection | null {
+  if (url.hash === '#home') return 'home';
+  if (url.hash === '#footer') return 'footer';
   if (url.hash === '#albums') return 'albums';
   if (/^#album-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(url.hash))
     return url.hash.slice(1) as GallerySection;
@@ -9,6 +11,8 @@ export function galleryScrollTarget(url: URL): GallerySection | null {
     return url.hash.slice(1) as GallerySection;
   const viewer = url.searchParams.get('viewer');
   if (viewer && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(viewer)) return `viewer-${viewer}`;
+  const section = url.searchParams.get('section');
+  if (section === 'albums' || section === 'footer') return section;
   return null;
 }
 

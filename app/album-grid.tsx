@@ -84,7 +84,12 @@ export default function AlbumGrid({
   }
 
   return (
-    <section ref={explorer} className="album-explorer" aria-labelledby="explore-albums-title">
+    <section
+      ref={explorer}
+      data-home-section={embedded ? 'albums' : undefined}
+      className="album-explorer"
+      aria-labelledby="explore-albums-title"
+    >
       <div className="albums-toolbar">
         <Heading id="explore-albums-title">Explore albums</Heading>
         <nav className="albums-toolbar-actions" aria-label="Site navigation">
@@ -118,6 +123,7 @@ export default function AlbumGrid({
             <article
               className={'album-card' + (tile.coverColumns === 2 ? ' album-card-wide' : '')}
               id={tile.id}
+              data-home-section={embedded && tile.albumId ? `album-${tile.albumId}` : undefined}
               key={tile.id}
             >
               <a

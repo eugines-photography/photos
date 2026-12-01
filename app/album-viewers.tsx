@@ -8,7 +8,7 @@ import OptimizedImage from './optimized-image';
 import PanoramaCover from './panorama-cover';
 import AlbumPhotoStrip from './album-photo-strip';
 import { albumSlideIndex, albumViewerPhotos, attachAlbumDrag } from './album-viewer';
-import { viewerHref, viewerLocation } from './viewer-links';
+import { viewerHref, viewerLocation, viewerPhotoIndex } from './viewer-links';
 import { trackAnalyticsEvent } from './analytics';
 
 const imageDimensions = imageAssets as Record<string, ImageAsset>;
@@ -65,13 +65,7 @@ function AlbumViewer({
       timer = setTimeout(() => {
         const url = new URL(window.location.href);
         if (['album', 'photo', 'tags', 'q'].some((key) => url.searchParams.has(key))) return;
-        const next = viewerLocation(url, album.id);
-        if (next.href !== url.href)
-          window.history.replaceState(
-            window.history.state,
-            '',
-            next.pathname + next.search + next.hash,
-          );
+        if (url.searchParams.get('viewer') === album.id) writePhotoLocation(index);
         lastTrackedPhoto.current = photo.id;
         trackAnalyticsEvent('slideshow_photo', {
           viewer_id: album.id,
@@ -88,10 +82,24 @@ function AlbumViewer({
     };
   }, [inView, index, items, album.id]);
 
+  function writePhotoLocation(target: number) {
+    const photo = items[target];
+    if (!photo) return;
+    const before = new URL(window.location.href);
+    const next = viewerLocation(before, album.id, photo.id);
+    if (next.href !== before.href)
+      window.history.replaceState(
+        window.history.state,
+        '',
+        next.pathname + next.search + next.hash,
+      );
+  }
+
   function goTo(target: number, animate = true) {
     const element = rail.current;
     if (!element) return;
     const clamped = Math.max(0, Math.min(items.length - 1, target));
+    writePhotoLocation(clamped);
     element.scrollTo({
       left: clamped * element.clientWidth,
       behavior:
@@ -122,6 +130,16 @@ function AlbumViewer({
     const element = rail.current;
     if (!element) return;
     let frame = 0;
+    function restore() {
+      const target = viewerPhotoIndex(new URL(window.location.href), album.id, items);
+      if (target === null) return;
+      current.current = target;
+      setIndex(target);
+      element!.scrollTo({ left: target * element!.clientWidth, behavior: 'instant' });
+    }
+    restore();
+    window.addEventListener('popstate', restore);
+    window.addEventListener('hashchange', restore);
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -139,11 +157,13 @@ function AlbumViewer({
     });
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener('popstate', restore);
+      window.removeEventListener('hashchange', restore);
       resize.disconnect();
       element.removeEventListener('scroll', update);
       detachDrag();
     };
-  }, [items.length]);
+  }, [items, album.id]);
 
   if (!items.length) return null;
 
@@ -151,6 +171,8 @@ function AlbumViewer({
     <section
       className="album-viewer"
       id={`viewer-${album.id}`}
+      data-home-section={`viewer-${album.id}`}
+      data-viewer-photo={items[index]?.id}
       ref={section}
       aria-labelledby={headingId}
     >
@@ -223,7 +245,7 @@ function AlbumViewer({
           <h2 id={headingId}>
             <a
               className="viewer-permalink"
-              href={viewerHref(import.meta.env.BASE_URL, album.id)}
+              href={viewerHref(import.meta.env.BASE_URL, album.id, items[index]?.id)}
               onClick={(event) => {
                 if (
                   event.button !== 0 ||

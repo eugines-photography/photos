@@ -15,7 +15,7 @@ export function SiteLinks() {
 
 export function SiteFooter() {
   return (
-    <footer>
+    <footer id="footer" data-home-section="footer">
       <a className="footer-brand" href={base}>
         {site.name.toLowerCase()}.
       </a>
