@@ -1,9 +1,14 @@
-import type {GallerySection} from './gallery-url.ts';
+import type { GallerySection } from './gallery-url.ts';
 
 export function galleryScrollTarget(url: URL): GallerySection | null {
   if (url.hash === '#albums') return 'albums';
-  if (/^#album-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(url.hash)) return url.hash.slice(1) as GallerySection;
+  if (/^#album-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(url.hash))
+    return url.hash.slice(1) as GallerySection;
   if (url.hash === '#gallery' || url.searchParams.get('album')) return 'gallery';
+  if (/^#viewer-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(url.hash))
+    return url.hash.slice(1) as GallerySection;
+  const viewer = url.searchParams.get('viewer');
+  if (viewer && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(viewer)) return `viewer-${viewer}`;
   return null;
 }
 
@@ -14,7 +19,9 @@ type ScrollBrowser = {
   addEventListener: (type: 'hashchange' | 'popstate', listener: () => void) => void;
   removeEventListener: (type: 'hashchange' | 'popstate', listener: () => void) => void;
 };
-type ScrollDocument = {getElementById: (id: string) => Pick<HTMLElement, 'scrollIntoView'> | null};
+type ScrollDocument = {
+  getElementById: (id: string) => Pick<HTMLElement, 'scrollIntoView'> | null;
+};
 
 export function restoreGalleryScroll(browser: ScrollBrowser, document: ScrollDocument) {
   let frame: number | null = null;
@@ -36,8 +43,12 @@ export function restoreGalleryScroll(browser: ScrollBrowser, document: ScrollDoc
       frame = null;
       const target = galleryScrollTarget(new URL(browser.location.href));
       if (target) {
-        const element = document.getElementById(target) ?? (target.startsWith('album-') ? document.getElementById('albums') : null);
-        element?.scrollIntoView({behavior: 'instant', block: 'start'});
+        const element =
+          document.getElementById(target) ??
+          (target.startsWith('album-') || target.startsWith('viewer-')
+            ? document.getElementById('albums')
+            : null);
+        element?.scrollIntoView({ behavior: 'instant', block: 'start' });
       }
     });
   }
@@ -55,15 +66,15 @@ export function restorePhotoPosition(
   browser: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame' | 'scrollTo'>,
   document: Pick<Document, 'getElementById'>,
   photoId: string,
-  fallback: {left: number; top: number},
+  fallback: { left: number; top: number },
 ) {
   const frame = browser.requestAnimationFrame(() => {
     const card = document.getElementById('gallery-photo-' + photoId);
     if (card) {
-      card.querySelector('button')?.focus({preventScroll: true});
-      card.scrollIntoView({behavior: 'instant', block: 'nearest', inline: 'nearest'});
+      card.querySelector('button')?.focus({ preventScroll: true });
+      card.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
     } else {
-      browser.scrollTo({...fallback, behavior: 'instant'});
+      browser.scrollTo({ ...fallback, behavior: 'instant' });
     }
   });
   return () => browser.cancelAnimationFrame(frame);

@@ -1,12 +1,13 @@
 [
   {
     "id": "landscapes",
+    "enabled": true,
     "coverColumns": 1,
     "highlightedPhotoIds": [
-      "dsc-0574",
       "dsc-7029",
-      "dsc-7833",
+      "dsc-0574",
       "dsc-9132",
+      "dsc-7833",
       "dsc-9264",
       "dsc-5139-5141"
     ],
@@ -15,7 +16,7 @@
     "zoomOut": false,
     "description": "The wonders of the natural world.",
     "coverPhotoId": "dsc-0574",
-    "bannerPhotoId": "",
+    "bannerPhotoId": "dsc-8147",
     "photoIds": [
       "dsc-7833",
       "dsc-7029",
@@ -63,11 +64,17 @@
       "dsc-5177",
       "dsc-5241",
       "dsc-9085-Enhanced-NR",
-      "dsc-9132"
+      "dsc-9132",
+      "dsc-6238",
+      "dsc-8358",
+      "dsc-8001",
+      "dsc-8147",
+      "dsc-8485"
     ]
   },
   {
     "id": "urban",
+    "enabled": true,
     "coverColumns": 1,
     "highlightedPhotoIds": [],
     "title": "Cityscapes",
@@ -103,13 +110,20 @@
       "dsc-3369",
       "dsc-3250-3252",
       "dsc-8219",
-      "dsc-5779"
+      "dsc-5779",
+      "dsc-3154",
+      "dsc-3147",
+      "dsc-4829",
+      "dsc-6059"
     ]
   },
   {
     "id": "birds",
+    "enabled": true,
     "coverColumns": 1,
-    "highlightedPhotoIds": [],
+    "highlightedPhotoIds": [
+      "dsc-7737"
+    ],
     "title": "Birds",
     "startZoom": 2.5,
     "zoomOut": false,
@@ -151,6 +165,7 @@
   },
   {
     "id": "wildlife",
+    "enabled": true,
     "coverColumns": 1,
     "highlightedPhotoIds": [],
     "title": "Wildlife",
@@ -169,13 +184,17 @@
       "dsc-4011",
       "dsc-4014",
       "dsc-6929",
-      "dsc-7908"
+      "dsc-7908",
+      "dsc-8261"
     ]
   },
   {
     "id": "portraits",
+    "enabled": true,
     "coverColumns": 1,
-    "highlightedPhotoIds": [],
+    "highlightedPhotoIds": [
+      "dsc-6412"
+    ],
     "title": "Portraits",
     "description": "The people who share their time with me",
     "startZoom": 1,
@@ -209,9 +228,10 @@
     ]
   },
   {
-    "id": "unesco",
+    "id": "heritage",
+    "enabled": true,
     "coverColumns": 1,
-    "highlightedPhotoIds": [],
+    "highlightedPhotoIds": ["dsc-0537"],
     "title": "Heritage",
     "description": "Cultural monuments and traditions",
     "startZoom": 1,
@@ -242,11 +262,72 @@
       "dsc-5964",
       "dsc-5604",
       "dsc-5710",
-      "dsc-6376"
+      "dsc-6376",
+      "dsc-9738",
+      "dsc-3099",
+      "dsc-9601",
+      "dsc-6317"
+    ]
+  },
+    {
+    "id": "mountains",
+    "enabled": false,
+    "coverColumns": 1,
+    "title": "Mountains",
+    "startZoom": 2,
+    "zoomOut": false,
+    "description": "",
+    "coverPhotoId": "dsc-7029",
+    "bannerPhotoId": "",
+    "photoIds": [
+      "dsc-7029",
+      "dsc-6238",
+      "dsc-9132",
+      "home01",
+      "dsc-9063",
+      "dsc-8970",
+      "dsc-0471",
+      "dsc-9264",
+      "dsc-5139-5141",
+      "dsc-0520",
+      "dsc-3289-3291",
+      "dsc-8957",
+      "dsc-9664-9666",
+      "dsc-9632",
+      "dsc-9642",
+      "dsc-6529-6531",
+      "dsc-9400-9401",
+      "dsc-9616",
+      "dsc-4730-4732",
+      "dsc-5177"
+    ]
+  },
+  {
+    "id": "waterfall",
+    "enabled": false,
+    "coverColumns": 1,
+    "highlightedPhotoIds": [],
+    "title": "Waterfalls",
+    "startZoom": 2,
+    "zoomOut": false,
+    "description": "The wonders of the natural world.",
+    "coverPhotoId": "dsc-0574",
+    "bannerPhotoId": "",
+    "photoIds": [
+      "dsc-0574",
+      "dsc-7029",
+      "dsc-7303",
+      "dsc-8485",
+      "dsc-4344",
+      "dsc-8001",
+      "dsc-2099",
+      "dsc-3171",
+      "dsc-8802"
     ]
   },
   {
     "id": "panoramas",
+    "enabled": true,
     "autoPan": true,
     "coverColumns": 2,
     "highlightedPhotoIds": [],

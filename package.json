@@ -7,6 +7,8 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "format": "prettier --write \"{app,src,scripts,tests}/**/*.{ts,tsx,mjs,css}\" \"*.{ts,mjs,html,json}\" \".github/workflows/*.{yml,yaml}\" .prettierrc.json",
+    "format:check": "prettier --check \"{app,src,scripts,tests}/**/*.{ts,tsx,mjs,css}\" \"*.{ts,mjs,html,json}\" \".github/workflows/*.{yml,yaml}\" .prettierrc.json",
     "dev": "vite --host 127.0.0.1 --port 5173",
     "start": "npm run dev",
     "validate": "node --experimental-strip-types scripts/validate-gallery.mjs",
@@ -26,6 +28,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
+    "prettier": "3.10.1",
     "sharp": "0.35.4",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",

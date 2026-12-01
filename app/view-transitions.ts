@@ -1,6 +1,6 @@
 type Transition = Pick<ViewTransition, 'ready' | 'finished' | 'skipTransition'>;
-type TransitionDocument = {startViewTransition?: (update: () => void) => Transition};
-type MotionBrowser = {matchMedia: (query: string) => Pick<MediaQueryList, 'matches'>};
+type TransitionDocument = { startViewTransition?: (update: () => void) => Transition };
+type MotionBrowser = { matchMedia: (query: string) => Pick<MediaQueryList, 'matches'> };
 
 export function createViewTransitionRunner(document: TransitionDocument, browser: MotionBrowser) {
   let active: Transition | null = null;
@@ -16,18 +16,33 @@ export function createViewTransitionRunner(document: TransitionDocument, browser
         committed = true;
         update();
       };
-      if (browser.matchMedia('(prefers-reduced-motion: reduce)').matches) {commit(); return;}
-      if (typeof document.startViewTransition !== 'function') {commit(); fallback(); return;}
+      if (browser.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        commit();
+        return;
+      }
+      if (typeof document.startViewTransition !== 'function') {
+        commit();
+        fallback();
+        return;
+      }
       try {
         const transition = document.startViewTransition(commit);
         active = transition;
         void transition.ready.catch(() => {});
-        void transition.finished.catch(() => {}).finally(() => {if (active === transition) active = null;});
+        void transition.finished
+          .catch(() => {})
+          .finally(() => {
+            if (active === transition) active = null;
+          });
       } catch {
         commit();
         fallback();
       }
     },
-    dispose() {revision++; active?.skipTransition(); active = null;},
+    dispose() {
+      revision++;
+      active?.skipTransition();
+      active = null;
+    },
   };
 }

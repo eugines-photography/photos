@@ -12,7 +12,15 @@ The configured homepage photo first displays a small optimized preview. Next, th
 
 Set `"homePhotoId": ""` or omit it to use automatic orientation selection instead: wider screens show the first landscape photo in `content/photos.json`, and taller screens show the first portrait photo. Move entries earlier in the list to change these choices. If a matching orientation is unavailable, the first photo is used instead. The image is cropped as needed to fill the screen; gallery photos keep their full aspect ratios.
 
-Scroll down or choose **Explore the albums** to reach the Explore albums screen. It shows a full-screen 2×2 grid of clickable covers, with navigation above it. The homepage ends after the album grid and footer. Choose **All photographs** to open the complete gallery as a separate view; **Back to albums** returns to the album grid. Direct gallery, album, photo, and tag links still work, including browser Back and Forward.
+Scroll down or choose **Explore the albums** to reach the Explore albums screen. It shows a full-screen 2×2 grid of clickable covers, with navigation above it. Below the last cover, each enabled album has its own full-screen horizontal photo viewer. Swipe left/right on touchscreens, scroll sideways on a trackpad, drag with a mouse, or use the previous/next controls and arrow keys. Vertical scrolling continues naturally to the next album. Photos keep their original aspect ratios. Each viewer shows the album title, photo count, and a link to open the album gallery. Its photos follow the album's highlights and tag-variety ordering. Only nearby viewers load previews, with the current photo and its neighbors prepared for swiping; these viewers do not automatically download original files. Disabled albums are omitted.
+
+Each full-screen album viewer includes a compact accordion of photo previews at the bottom. The current photo expands and stays visible in the strip as visitors swipe through the album. Click or tap a preview to jump directly to that photo, scroll the strip sideways to find more, or focus it and use Left/Right, Home, and End. The strip uses small, lazy-loaded previews and appears only for albums with multiple photos.
+
+Opening a photo from an album or the full gallery also shows this accordion at the bottom of the popup, outside the photo frame. It follows the current album and tag filters, highlights the opened photo, and includes photos beyond the gallery's currently displayed batch. Selecting a preview updates the photo URL; closing the popup returns to that photo in the gallery. The strip is omitted when only one matching photo is available.
+
+In the Panoramas album's full-screen viewer, the current photo fills the viewer height and slowly pans from its configured `panStart`, pausing and reversing at the edges. Only the current slide pans; motion stops offscreen, in a hidden browser tab, or when reduced motion is enabled. Swiping or dragging still moves between photos. This uses optimized previews and is independent of the album cover's `autoPan` setting.
+
+Choose **All photographs** to open the complete gallery as a separate view; **Back to albums** returns to the album grid. Direct gallery, album, photo, and tag links still work, including browser Back and Forward.
 
 The hero, album rows, and photo viewer use stable small-viewport heights (`svh`) so mobile address bars appearing or disappearing do not resize the photographs while scrolling. Album row height accounts for the measured navigation toolbar. Rotating the device or resizing the actual window still adjusts the layout.
 
@@ -25,6 +33,7 @@ Edit `content/albums.json` to define your albums. The Landscapes, Urban, Birds, 
 ```json
 {
   "id": "quiet-places",
+  "enabled": true,
   "title": "Quiet places",
   "description": "A collection of landscapes.",
   "zoomOut": false,
@@ -39,6 +48,8 @@ Edit `content/albums.json` to define your albums. The Landscapes, Urban, Birds, 
 ```
 
 Use photo `id` values from `content/photos.json`. The cover must also appear in the album's `photoIds`. A photo can belong to several albums. The description is optional. Album IDs must be unique lowercase words separated by hyphens. Move entries up or down in the array to reorder the covers; use `[]` to show only the full collection tile.
+
+Set `"enabled": false` to disable an album. It is hidden from the homepage, Explore albums, and previous/next navigation, and its album URL no longer opens that album. Set it to `true` or omit it to enable the album. Its photos remain available in the full gallery and any other albums containing them. Disabled album definitions are still validated, so keep their photo IDs and other settings valid.
 
 `coverPhotoId` selects the photo in the Explore albums grid and previous/next album cards. Set `bannerPhotoId` to a different photo ID for the banner behind the title, description, and navigation after opening that album. The banner photo must also belong to the album's `photoIds`. Leave `bannerPhotoId` empty (`""`) or omit it to reuse `coverPhotoId`.
 
@@ -228,6 +239,8 @@ Both pages are rendered to HTML at build time, so their content and first photo 
 Generated previews (`public/generated/`) and image metadata (`content/generated/`) are ignored by Git. The development server generates them before serving the site and automatically refreshes them when photo files, `content/photos.json`, `content/about.json`, or `content/site.json` change. Changing `homePhotoId` regenerates the larger homepage variants for the new selection. It waits for generation to finish before reloading the gallery, so new entries never use an outdated preview manifest. You can also run `npm run images` manually; production builds always regenerate previews automatically. Removed or replaced photos have their obsolete generated previews pruned.
 
 ## Validate and preview the published files
+
+Run `npm run format` to format the application, styles, scripts, tests, and build configuration with Prettier. Run `npm run format:check` to check formatting without changing files. Formatting uses two-space indentation and a preferred line width of 100 characters. Photo and album metadata in `content/`, public assets, and generated files are excluded.
 
 ```bash
 npm test

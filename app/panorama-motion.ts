@@ -1,7 +1,11 @@
 type PanoramaViewport = Pick<HTMLElement, 'scrollLeft' | 'scrollWidth' | 'clientWidth'>;
 type AnimationClock = Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
 
-export function startPanoramaMotion(viewport: PanoramaViewport, clock: AnimationClock, pixelsPerSecond = 30) {
+export function startPanoramaMotion(
+  viewport: PanoramaViewport,
+  clock: AnimationClock,
+  pixelsPerSecond = 30,
+) {
   let frame: number | null = null;
   let stopped = false;
   let previous: number | null = null;
@@ -23,8 +27,13 @@ export function startPanoramaMotion(viewport: PanoramaViewport, clock: Animation
         // Keep fractional progress: browsers can round scrollLeft to pixels.
         position = Math.max(0, Math.min(maximum, position + direction * pixelsPerSecond * seconds));
         viewport.scrollLeft = position;
-        if (position === maximum && direction > 0) {direction = -1; pauseUntil = time + 900;}
-        else if (position === 0 && direction < 0) {direction = 1; pauseUntil = time + 900;}
+        if (position === maximum && direction > 0) {
+          direction = -1;
+          pauseUntil = time + 900;
+        } else if (position === 0 && direction < 0) {
+          direction = 1;
+          pauseUntil = time + 900;
+        }
       }
     }
     frame = clock.requestAnimationFrame(tick);

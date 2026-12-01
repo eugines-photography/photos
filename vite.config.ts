@@ -1,7 +1,7 @@
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import {resolve} from 'node:path';
-import {galleryImagesPlugin} from './scripts/gallery-images-plugin';
+import { resolve } from 'node:path';
+import { galleryImagesPlugin } from './scripts/gallery-images-plugin';
 
 export default defineConfig({
   base: process.env.PAGES_BASE_PATH || '/',
@@ -22,7 +22,19 @@ export default defineConfig({
     __GITHUB_REPOSITORY__: JSON.stringify(process.env.GITHUB_REPOSITORY || ''),
   },
   server: {
-    fs: {deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.dev.vars*', '**/.wrangler/**', '**/.sites-runtime/**']},
-    ...(process.env.CODEX_SANDBOX === 'seatbelt' ? {watch: {useFsEvents: false, usePolling: true}} : {}),
+    fs: {
+      deny: [
+        '.env',
+        '.env.*',
+        '*.{crt,pem}',
+        '**/.git/**',
+        '**/.dev.vars*',
+        '**/.wrangler/**',
+        '**/.sites-runtime/**',
+      ],
+    },
+    ...(process.env.CODEX_SANDBOX === 'seatbelt'
+      ? { watch: { useFsEvents: false, usePolling: true } }
+      : {}),
   },
 });

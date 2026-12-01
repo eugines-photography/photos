@@ -1,7 +1,7 @@
-import {useLayoutEffect, useRef, type ReactNode} from 'react';
-import {masonryLayout} from './masonry-layout';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { masonryLayout } from './masonry-layout';
 
-export default function PhotoMasonry({children}: {children: ReactNode}) {
+export default function PhotoMasonry({ children }: { children: ReactNode }) {
   const container = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -20,7 +20,7 @@ export default function PhotoMasonry({children}: {children: ReactNode}) {
       element.classList.add('is-positioned');
       for (const card of cards) card.style.width = `${columnWidth}px`;
       // Images reserve their natural aspect ratios before their previews load.
-      const heights = cards.map(card => card.getBoundingClientRect().height);
+      const heights = cards.map((card) => card.getBoundingClientRect().height);
       const result = masonryLayout(heights, columns, columnWidth, columnGap, rowGap);
       cards.forEach((card, index) => {
         card.style.left = `${result.positions[index].left}px`;
@@ -30,12 +30,15 @@ export default function PhotoMasonry({children}: {children: ReactNode}) {
     }
     function schedule() {
       if (disposed || frame !== null) return;
-      frame = requestAnimationFrame(() => {frame = null; layout();});
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        layout();
+      });
     }
     layout();
     const observer = new ResizeObserver(schedule);
     observer.observe(element);
-    cards.forEach(card => observer.observe(card));
+    cards.forEach((card) => observer.observe(card));
     window.addEventListener('resize', schedule);
     void document.fonts.ready.then(schedule);
     return () => {
@@ -53,5 +56,9 @@ export default function PhotoMasonry({children}: {children: ReactNode}) {
     };
   }, [children]);
 
-  return <div ref={container} className="masonry">{children}</div>;
+  return (
+    <div ref={container} className="masonry">
+      {children}
+    </div>
+  );
 }

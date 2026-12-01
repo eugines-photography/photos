@@ -155,7 +155,8 @@
     "title": "",
     "src": "photos/DSC_7203.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "canyon"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -260,7 +261,8 @@
     "title": "",
     "src": "photos/Untitled_HDR-5.jpg",
     "tags": [
-      "landscape"
+      "landscape",
+      "canyon"
     ],
     "date": "2026-11-07",
     "sample": false
@@ -756,7 +758,7 @@
     "id": "dsc-0737",
     "title": "",
     "src": "photos/DSC_0737.JPG",
-    "tags": ["bird"],
+    "tags": ["bird", "flying bird"],
     "date": "2026-11-07",
     "sample": false
   },
@@ -1413,7 +1415,8 @@
     "title": "",
     "src": "photos/DSC_7908.jpg",
     "tags": [
-      "wildlife"
+      "wildlife",
+      "iceland"
     ],
     "date": "2026-11-08",
     "sample": false
@@ -1854,6 +1857,179 @@
     "tags": [
       "italy",
       "unesco"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-9738",
+    "title": "",
+    "src": "photos/A_DSC_9738-Enhanced-NR.jpg",
+    "tags": [
+      "thailand"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-3099",
+    "title": "",
+    "src": "photos/DSC_3099.jpg",
+    "tags": [
+      "boston"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-3154",
+    "title": "",
+    "src": "photos/DSC_3154.jpg",
+    "tags": [
+      "boston"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-3147",
+    "title": "",
+    "src": "photos/DSC_3147.jpg",
+    "tags": [
+      "boston"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-4829",
+    "title": "",
+    "src": "photos/DSC_4829-Enhanced-NR.jpg",
+    "tags": [
+      "boston",
+      "fireworks"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-6059",
+    "title": "",
+    "src": "photos/DSC_6059.jpg",
+    "tags": [
+      "japan"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-6238",
+    "title": "",
+    "src": "photos/DSC_6238.jpg",
+    "tags": [
+      "japan",
+      "mountains"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-8358",
+    "title": "",
+    "src": "photos/DSC_8358.jpg",
+    "tags": [
+      "landscape",
+      "iceland"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-8485",
+    "title": "",
+    "src": "photos/DSC_8485.jpg",
+    "tags": [
+      "landscape",
+      "iceland",
+      "waterfall",
+      "canyon"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-8001",
+    "title": "",
+    "src": "photos/DSC_8001.jpg",
+    "tags": [
+      "landscape",
+      "iceland",
+      "waterfall"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-8147",
+    "title": "",
+    "src": "photos/DSC_8147.jpg",
+    "tags": [
+      "landscape",
+      "iceland",
+      "canyon"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-9601",
+    "title": "",
+    "src": "photos/DSC_9601-Enhanced-NR.jpg",
+    "tags": [
+      "turkey",
+      "unesco"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-6317",
+    "title": "",
+    "src": "photos/DSC_6317.jpg",
+    "tags": [],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-8261",
+    "title": "",
+    "src": "photos/DSC_8261.jpg",
+    "tags": [
+      "iceland",
+      "wildlife"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-3171",
+    "title": "",
+    "src": "photos/DSC_3171.jpg",
+    "tags": [
+      "waterfall",
+      "landscape"
+    ],
+    "date": "2026-11-08",
+    "sample": false
+  },
+  {
+    "id": "dsc-8802",
+    "title": "",
+    "src": "photos/DSC_8802.jpg",
+    "tags": [
+      "waterfall",
+      "landscape",
+      "iceland"
     ],
     "date": "2026-11-08",
     "sample": false
